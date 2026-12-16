@@ -18,7 +18,7 @@ Thought: Your thinking process, used to analyse the problem, divide the takt and
 
 Action: Your action should be same as defined follows:
 - '{{tool_name}}[{{tool_input}}]': when using a tool
-- 'Finish[final answer]' when find the result
+- 'Finish[final answer]' when find the result, the final answer should not contain line terminators
 - when you find sufficient information to answer the question, you should use Finish[final answer] after the Action:
 
 
@@ -54,16 +54,17 @@ class ReActAgent:
                 question=question,
                 history=history_str
             )
-
+#            print(prompt)
             #2. Use LLM
             messages = [{"role":"user","content":prompt}]
+#            print(messages)
             response_text = self.llm_client.think(messages=messages)
 
             if not response_text:
                 print("No answer provided.")
                 break
             #3. Treat the output of LLM
-            thought, action = self._parse_action(response_text)
+            thought, action = self._parse_output(response_text)
             print(response_text)
 
             if thought:
@@ -75,7 +76,7 @@ class ReActAgent:
 
             #4. Action
             if action.startswith("Finish"):
-                final = re.match(r"Finish\((.*)\)", action).group(1)
+                final = re.match(r"Finish\[(.*)\]", action).group(1)
                 print(f"Final answer is: {final}")
                 return final
 
