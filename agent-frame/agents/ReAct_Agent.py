@@ -1,10 +1,8 @@
-from idlelib import history
-
 from llmclient import LLMClient
 import React_methods
 from dotenv import load_dotenv
 import re
-import os
+
 #An example of ReAct prompt
 
 REACT_PROMPT_TEMPLATE = """

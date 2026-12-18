@@ -1,5 +1,4 @@
 import ast
-from idlelib import history
 
 from llmclient import LLMClient
 from dotenv import load_dotenv
